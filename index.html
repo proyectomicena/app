@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Micena - Encuentra tu maridaje perfecto</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <div id="app">
+        <!-- HEADER -->
+        <header class="top-nav glass">
+            <div class="logo-container">
+                <!-- Tilted wine glass SVG -->
+                <svg viewBox="0 0 100 100" class="logo-icon">
+                    <path d="M 50 10 C 35 10 25 30 25 45 C 25 65 45 70 45 70 L 45 90 L 30 90 L 30 95 L 70 95 L 70 90 L 55 90 L 55 70 C 55 70 75 65 75 45 C 75 30 65 10 50 10 Z" fill="none" stroke="currentColor" stroke-width="4"/>
+                    <path d="M 28 40 C 35 45 65 45 72 40 C 72 55 60 67 50 67 C 40 67 28 55 28 40 Z" fill="var(--logo-liquid)"/>
+                </svg>
+                <h1 class="logo">Micena</h1>
+            </div>
+            <button id="btn-back" class="icon-btn hidden"><i class="fas fa-chevron-left"></i></button>
+            <button id="btn-theme-toggle" class="theme-toggle-btn" aria-label="Cambiar tema">
+                <i class="fas fa-moon" id="theme-icon"></i>
+            </button>
+        </header>
+
+        <!-- SCANNER VIEW -->
+        <main id="scanner-view" class="view active">
+            <div class="scanner-container">
+                <div class="scanner-frame">
+                    <div class="scan-line"></div>
+                    <i class="fas fa-barcode scanner-icon"></i>
+                </div>
+                <div class="scanner-overlay">
+                    <h2>Escanea el código de barras de la botella</h2>
+                    <p>Encuentra el maridaje perfecto al instante</p>
+                </div>
+            </div>
+
+            <div class="manual-search glass-panel">
+                <h3>O selecciona un vino de la lista:</h3>
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="wine-search" placeholder="Busca tu vino (ej. Protos)...">
+                </div>
+                <ul id="wine-list" class="wine-list">
+                    <!-- Populated via JS -->
+                </ul>
+            </div>
+        </main>
+
+        <!-- RESULT VIEW (WINE CARD) -->
+        <main id="result-view" class="view">
+            <div id="wine-card" class="wine-card">
+                <!-- Banner Image Component -->
+                <div class="wine-hero" id="card-hero">
+                    <button id="btn-save-wine" class="save-btn" aria-label="Guardar en favoritos">
+                        <i class="far fa-bookmark" id="save-icon"></i>
+                    </button>
+                    <div class="wine-hero-overlay">
+                        <div class="hero-top-badges">
+                            <span id="card-type" class="badge"></span>
+                            <span class="badge-subtle"><span id="card-alcohol"></span>% Vol.</span>
+                        </div>
+                        <h2 id="card-name"></h2>
+                        <div class="hero-metadata">
+                            <span id="do-container"><i class="fas fa-map-marker-alt"></i> <span id="card-do"></span> &nbsp;&bull;&nbsp; </span><i class="fas fa-leaf"></i> <span id="card-uva"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-content">
+                    
+                    <!-- MARIDAJE SECTION -->
+                    <section class="section-maridaje highlight-section">
+                        <h3><i class="fas fa-utensils"></i> Recomendación del Chef</h3>
+                        <img id="card-maridaje-img" class="maridaje-img" src="" alt="Ilustración del plato" style="display: none;" />
+                        <p id="card-maridaje-text" class="maridaje-text">
+                            <!-- Populated via JS -->
+                        </p>
+                    </section>
+
+                    <!-- NOTAS DE CATA -->
+                    <section class="section-notas">
+                        <h3><i class="fas fa-glass-tasting"></i> Notas de Cata</h3>
+                        <div class="notas-grid">
+                            <div class="nota-item glass-panel-inner">
+                                <i class="fas fa-eye nota-icon"></i>
+                                <h4>Vista</h4>
+                                <p id="card-vista"></p>
+                            </div>
+                            <div class="nota-item glass-panel-inner">
+                                <i class="fas fa-wind nota-icon"></i>
+                                <h4>Aroma</h4>
+                                <p id="card-aroma"></p>
+                            </div>
+                            <div class="nota-item glass-panel-inner full-width">
+                                <i class="fas fa-lips nota-icon"></i>
+                                <h4>Sabor</h4>
+                                <p id="card-sabor"></p>
+                            </div>
+                        </div>
+                    </section>
+                    
+                    <!-- PUNTUACIONES Y TEMPERATURA -->
+                    <section class="section-tech glass-panel">
+                        <div class="tech-row">
+                            <div class="temp-info">
+                                <h3><i class="fas fa-thermometer-half"></i> Temperatura</h3>
+                                <p id="card-temp-desc">Servir idealmente a</p>
+                            </div>
+                            <div class="temp-value" id="card-temp"></div>
+                        </div>
+                        <div class="tech-row" id="score-container" style="display: none;">
+                            <div class="temp-info">
+                                <h3><i class="fas fa-medal"></i> Puntuaciones</h3>
+                                <p>Reconocimiento profesional</p>
+                            </div>
+                            <div class="score-values">
+                                <span id="card-parker" class="score-badge parker hidden"><strong></strong></span>
+                                <span id="card-penin" class="score-badge penin hidden"><strong></strong></span>
+                            </div>
+                        </div>
+                    </section>
+                    
+                </div>
+            </div>
+        </main>
+
+        <!-- SAVED VIEW (FAVORITES) -->
+        <main id="saved-view" class="view">
+            <div class="manual-search glass-panel" style="margin-top: 20px;">
+                <h3 style="margin-bottom: 2rem; color: var(--accent-primary);"><i class="fas fa-bookmark"></i> Mis Vinos Guardados</h3>
+                <ul id="saved-list" class="wine-list">
+                    <!-- Populated via JS -->
+                </ul>
+                <p id="empty-saved-msg" style="text-align: center; color: var(--text-secondary); display: none;">Todavía no has guardado ningún vino.</p>
+            </div>
+        </main>
+
+        <!-- BOTTOM NAV -->
+        <nav class="bottom-nav glass">
+            <button id="nav-scan" class="nav-item active"><i class="fas fa-barcode"></i><span>Escanear</span></button>
+            <button id="nav-saved" class="nav-item"><i class="fas fa-bookmark"></i><span>Guardados</span></button>
+        </nav>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/data.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

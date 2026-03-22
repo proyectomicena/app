@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <defs>
+    <linearGradient id="grad2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#38121f;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#18060c;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  <rect width="400" height="400" rx="40" fill="url(#grad2)" />
+  <text x="200" y="160" font-family="system-ui, sans-serif" font-size="90" text-anchor="middle" dominant-baseline="middle">🥘</text>
+  <text x="200" y="250" font-family="system-ui, sans-serif" font-size="28" fill="#f8e5c0" text-anchor="middle" font-weight="600">Tapas</text>
+  <text x="200" y="290" font-family="system-ui, sans-serif" font-size="18" fill="#cca27e" text-anchor="middle">Variadas</text>
+</svg>
